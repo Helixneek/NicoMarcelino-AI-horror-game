@@ -1,3 +1,4 @@
+using AgateAIHorror.UI;
 using TMPro;
 using UnityEngine;
 
@@ -22,9 +23,10 @@ namespace AgateAIHorror.Player
 
         public bool HasFlashlight => _player.Inventory.CheckItem(_flashlightID);
 
-        private void Awake()
+        private void Start()
         {
             _batteryLevel = _initialBatteryLevel;
+            HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
         }
 
         public void ToggleFlashlight()
@@ -69,12 +71,15 @@ namespace AgateAIHorror.Player
                     _batteryLevel = 0f;
                     _light.enabled = false;
                 }
+
+                HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
             }
         }
 
         public void RefillBattery()
         {
             _batteryLevel = _initialBatteryLevel;
+            HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
         }
 
         #region DEBUG

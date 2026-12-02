@@ -1,3 +1,4 @@
+using AgateAIHorror.UI;
 using UnityEngine;
 
 namespace AgateAIHorror.Player
@@ -119,6 +120,8 @@ namespace AgateAIHorror.Player
         public void SetSprint(bool isSprinting)
         {
             _isSprinting = isSprinting;
+
+            if(_isSprinting) HUDManager.Instance.StaminaUI.SetVisible(true);
         }
 
         /// <summary>
