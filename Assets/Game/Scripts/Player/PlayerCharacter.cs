@@ -1,5 +1,6 @@
 using AgateAIHorror.Core;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace AgateAIHorror.Player
 {
@@ -22,6 +23,7 @@ namespace AgateAIHorror.Player
         public InputManager Input => _input;
         public Flashlight Flashlight => _flashlight;
 
+        public UnityEvent OnPlayerDeath;
         public bool IsHiding { get; private set; }
 
         private void Awake()
@@ -41,6 +43,8 @@ namespace AgateAIHorror.Player
             _interactDetector.enabled = false;
             _camera.enabled = false;
             _flashlight.enabled = false;
+
+            OnPlayerDeath?.Invoke();
 
             // Stamina, inventory not disabled because its unnecessary
             // Input not disabled because it might fuck with any other inputs

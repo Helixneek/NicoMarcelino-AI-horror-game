@@ -20,7 +20,7 @@ namespace AgateAIHorror.Interactable
         protected bool _isAnimating, _isOpen;
         public bool IsAnimating => _isAnimating;
 
-        public UnityEvent OnDoorOpen, OnDoorClose;
+        public UnityEvent OnDoorOpen, OnDoorClose, OnOpenLockedDoor;
 
         [ContextMenu("Interact with Door")]
         public void Interact(PlayerCharacter player)
@@ -32,6 +32,10 @@ namespace AgateAIHorror.Interactable
                 {
                     _isLocked = false;
                     Open();
+                }
+                else
+                {
+                    OnOpenLockedDoor?.Invoke();
                 }
             }
             else

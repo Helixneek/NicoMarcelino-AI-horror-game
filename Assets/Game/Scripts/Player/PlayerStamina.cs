@@ -12,6 +12,7 @@ namespace AgateAIHorror.Player
         [SerializeField] private float _staminaRegenRate = 10f;
 
         [SerializeField] private PlayerCharacterMovement _characterMovement;
+        [SerializeField] private AudioSource _breathingAudio;
 
         [Header("Debug")]
         [SerializeField] private TMP_Text debug_staminaText;
@@ -66,6 +67,8 @@ namespace AgateAIHorror.Player
 
             _currentStamina = Mathf.Clamp(_currentStamina, 0, _maxStamina);
             HUDManager.Instance.StaminaUI.SetStamina(_currentStamina, _maxStamina);
+
+            _breathingAudio.volume = 1 - (_currentStamina / _maxStamina);
         }
 
         private void Update()

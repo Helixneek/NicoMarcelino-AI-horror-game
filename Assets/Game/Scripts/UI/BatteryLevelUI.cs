@@ -13,6 +13,11 @@ namespace AgateAIHorror.UI
         [SerializeField] private float _lowBatteryThreshold = 0.25f;
         [SerializeField] private float _mediumBatteryThreshold = 0.5f;
 
+        private void FixedUpdate()
+        {
+            if (_batteryFill != null && _batteryFill.isActiveAndEnabled) UpdateColor();
+        }
+
         public void SetVisible(bool visible)
         {
             _batteryLevelBar?.SetActive(visible);
@@ -23,13 +28,17 @@ namespace AgateAIHorror.UI
             float fillAmount = value / maxValue;
 
             _batteryFill.fillAmount = fillAmount;
+        }
+
+        private void UpdateColor()
+        {
             Color color = _highBatteryColor;
 
-            if(fillAmount <= _lowBatteryThreshold)
+            if (_batteryFill.fillAmount <= _lowBatteryThreshold)
             {
-                color = _mediumBatteryColor;
+                color = _lowBatteryColor;
             }
-            else if(fillAmount > _lowBatteryThreshold && fillAmount < _mediumBatteryThreshold)
+            else if (_batteryFill.fillAmount > _lowBatteryThreshold && _batteryFill.fillAmount < _mediumBatteryThreshold)
             {
                 color = _mediumBatteryColor;
             }
