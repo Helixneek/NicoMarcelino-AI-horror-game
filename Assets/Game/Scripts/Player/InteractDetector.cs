@@ -1,3 +1,4 @@
+using AgateAIHorror.UI;
 using UnityEngine;
 
 namespace AgateAIHorror.Player
@@ -55,21 +56,33 @@ namespace AgateAIHorror.Player
                 if(interactable != null)
                 {
                     _currentDetectedInteractable = interactable;
+
+                    HUDManager.Instance.InteractionInfoUI.SetText(_currentDetectedInteractable.Name);
+                    HUDManager.Instance.InteractionInfoUI.SetVisible(true);
+
+                    HUDManager.Instance.CrosshairUI.SetHighlight(true);
                 }
             }
             else
             {
+                HUDManager.Instance.InteractionInfoUI.SetVisible(false);
+                HUDManager.Instance.CrosshairUI.SetHighlight(false);
+
                 _currentDetectedInteractable = null;
             }
         }
 
         public void Interact()
         {
-            if(_currentDetectedInteractable != null)
+            if(_currentDetectedInteractable != null && Enabled)
             {
                 _currentDetectedInteractable.Interact(_player);
                 _currentDetectedInteractable = null;
                 _isInteracting = true;
+
+                HUDManager.Instance.InteractionInfoUI.SetVisible(true);
+                // Hide croshair during interaction
+                HUDManager.Instance.CrosshairUI.SetHighlight(false);
             }
         }
 
