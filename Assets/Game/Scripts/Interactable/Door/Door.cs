@@ -17,6 +17,7 @@ namespace AgateAIHorror.Interactable
 
 
         public string Name => _doorName;
+        public bool IsOpen => _isOpen;
         protected bool _isAnimating, _isOpen;
         public bool IsAnimating => _isAnimating;
 
